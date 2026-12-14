@@ -13,7 +13,9 @@
 | sequence_04 | `track 5` (frame 0–19) | Rework (`LBL`) | `size_plausible`: `l = 9.50 m` (vượt ngưỡng `3.0–6.0 m`), `median_residual_px = 8.5 px` | Sửa kích thước cuboid `track 5` đúng thân xe thật |
 | sequence_04 | `track 90` (frame 4–11) | Rework (`LBL` / `MDL`) | `no_support`: `< 10` điểm LiDAR, chỉ tồn tại 8 frame, không có residual | Xóa box ma `track 90` |
 | sequence_04 | `cam01`, `cam03`, `cam05` (các track còn lại) | Release | Trung vị lệch `1.8–3.1 px` | Đạt chuẩn |
-| sequence_05 | `cam01`, `cam03`, `cam05` | Hold (`chua_kiem`) | Chưa chạy hold-out | Gắn tag `lock-d27`, giải nén `day27_holdout_seq05.zip` và chạy `fusion_checks_l2.py` đúng 1 lần trước khi ra quyết định cuối |
+| sequence_05 | `cam01` (frame 12–19) | Rework (`SNS`) | `calib_step = 0.75 deg` (hold-out sau `lock-d27`) | Hiệu chỉnh lại ngoại tham số `cam01` từ frame 12–19 và kiểm lại độ lệch trung vị `< 0.5 deg` |
+| sequence_05 | `track 3`, `track 8` (frame 14–15) | Rework (`LBL`) | `implied_speed`: track 3 = `95 m/s`, track 8 = `91 m/s` (nghi ID swap) | Kiểm tra và tách lại đúng `track_id` cho track 3 và track 8 từ frame 14 |
+| sequence_05 | `cam03`, `cam05` | Release | 0 cờ trên `flags_holdout.csv` | Đạt chuẩn |
 
 Mã nguyên nhân: `LBL` (người gán nhãn; box ma chấp nhận cả `MDL`), `MDL` (mô hình tiền gán nhãn / box ma), `SNS` (cảm biến/calib; đồng bộ chấp nhận cả `PRC`), `PRC` (quy trình/xử lý dữ liệu; đồng bộ chấp nhận cả `SNS`).
 Hold: ghi rõ cần kiểm gì thêm.

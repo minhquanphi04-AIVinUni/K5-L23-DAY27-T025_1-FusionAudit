@@ -11,6 +11,6 @@ sequence_03,cam05,,co,1,0,SNS,Rework,Dong bo lai timestamp cam05 frame 0-9 (movi
 sequence_04,cam01,,khong,2,0,LBL,Rework,Sua kich thuoc track 5 (l=9.50m) va xoa box ma track 90 frame 4-11 (<10 pts LiDAR)
 sequence_04,cam03,,khong,0,0,,Release,
 sequence_04,cam05,,khong,0,0,,Release,
-sequence_05,cam01,,chua_kiem,0,0,chua_kiem,Hold,Cho gan tag lock-d27 va chay fusion_checks_l2.py tren sequence_05 (T4)
-sequence_05,cam03,,chua_kiem,0,0,chua_kiem,Hold,Cho gan tag lock-d27 va chay fusion_checks_l2.py tren sequence_05 (T4)
-sequence_05,cam05,,chua_kiem,0,0,chua_kiem,Hold,Cho gan tag lock-d27 va chay fusion_checks_l2.py tren sequence_05 (T4)
+sequence_05,cam01,12,khong,3,0,SNS,Rework,Hieu chinh lai ngoai tham so cam01 tu frame 12-19 (0.75 deg) va tach ID swap track 3 vs track 8 o frame 14-15 (LBL)
+sequence_05,cam03,,khong,0,0,,Release,
+sequence_05,cam05,,khong,0,0,,Release,
