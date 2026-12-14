@@ -204,19 +204,38 @@ def no_support(ctx):
     return out
 
 
-def rule_template(ctx):
-    """Copy me (branch B). Rename, add @rule("your_name") above, add the name to rules_on.
-
-    ctx["tracks"][tid] -> list of per-frame dicts (x y z l w h yaw frame t);
-    ctx["residuals"] -> list of {frame, cam, track_id, px, moving}; ctx["th"] -> thresholds.
-    Return a list of flag(ctx, kind, rule_name, value, cam, track_id, frame_from, frame_to).
-    Example idea: cuboid bottom floating > 0.3 m above the ground plane z = -1.8.
-    """
+@rule("floating")
+def floating(ctx):
+    """Cuboid bottom floating > 0.3 m above the ground plane z = -1.8."""
     out = []
     for tid, rows in ctx["tracks"].items():
         bad = [r["frame"] for r in rows if (r["z"] - r["h"] / 2) - (-1.8) > 0.3]
-        for start, end in runs(bad):
+        for start, end in runs(bad, ctx["th"]["no_support_frames"]):
             out.append(flag(ctx, "label", "floating", "bottom > 0.3 m above ground", "", tid, start, end))
+    return out
+
+
+@rule("lidar_drop")
+def lidar_drop(ctx):
+    """Sudden >= 60% drop in LiDAR points inside cuboid vs the track's first 3 frames."""
+    out, clouds = [], {}
+    for tid, rows in ctx["tracks"].items():
+        if len(rows) < 4:
+            continue
+        counts = []
+        for row in rows:
+            if row["frame"] not in clouds:
+                clouds[row["frame"]] = read_pcd_xyz(ctx["dir"] / f"lidar/{row['frame']:06d}.pcd")
+            cloud = clouds[row["frame"]]
+            above_floor = cloud[cloud[:, 2] > row["z"] - row["h"] / 2 + 0.2]
+            counts.append((row["frame"], points_in_box(above_floor, row)))
+        ref_pts = float(np.median([c for _, c in counts[:3]]))
+        if ref_pts < ctx["th"]["min_points"]:
+            continue
+        bad = [f for f, c in counts if c <= 0.4 * ref_pts]
+        for start, end in runs(bad, ctx["th"]["no_support_frames"]):
+            min_c = min(c for f, c in counts if start <= f <= end)
+            out.append(flag(ctx, "support", "lidar_drop", f"{min_c} pts vs {ref_pts:.0f} ref", "", tid, start, end))
     return out
 
 

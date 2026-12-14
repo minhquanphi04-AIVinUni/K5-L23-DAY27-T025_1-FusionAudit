@@ -1,0 +1,16 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam01,,khong,1,0,LBL,Rework,Sua size_drift track 3 tu frame 10-19 (size_cv=0.1111) va kiem lai kich thuoc cuboid
+sequence_01,cam03,8,khong,1,0,SNS,Rework,Hieu chinh lai ngoai tham so cam03 tu frame 8-19 (lech 1.10 deg / ~19 px) roi chieu kiem lai
+sequence_01,cam05,,khong,0,0,,Release,
+sequence_02,cam01,,khong,0,0,,Release,
+sequence_02,cam03,,khong,0,0,,Release,
+sequence_02,cam05,,khong,0,0,,Release,
+sequence_03,cam01,,khong,3,0,LBL,Rework,Sua yaw_flip track 2 frame 6-9 (180 deg) va tach ID swap track 4 vs track 6 o frame 11-12
+sequence_03,cam03,,khong,0,0,,Release,
+sequence_03,cam05,,co,1,0,SNS,Rework,Dong bo lai timestamp cam05 frame 0-9 (moving-static=9.7 px; slope=1.98 px/(m/s))
+sequence_04,cam01,,khong,2,0,LBL,Rework,Sua kich thuoc track 5 (l=9.50m) va xoa box ma track 90 frame 4-11 (<10 pts LiDAR)
+sequence_04,cam03,,khong,0,0,,Release,
+sequence_04,cam05,,khong,0,0,,Release,
+sequence_05,cam01,,chua_kiem,0,0,chua_kiem,Hold,Cho gan tag lock-d27 va chay fusion_checks_l2.py tren sequence_05 (T4)
+sequence_05,cam03,,chua_kiem,0,0,chua_kiem,Hold,Cho gan tag lock-d27 va chay fusion_checks_l2.py tren sequence_05 (T4)
+sequence_05,cam05,,chua_kiem,0,0,chua_kiem,Hold,Cho gan tag lock-d27 va chay fusion_checks_l2.py tren sequence_05 (T4)

@@ -1,0 +1,13 @@
+seq,frame,track_id,cam,reviewer,reason,finding
+sequence_01,8,1,cam03,P3,Kiem tra calib_step cam03 tren xe do track 1,Xe do track 1 bat dau lech tu frame 8 (~19-20 px) khop dau hieu calib_step
+sequence_01,10,7,cam03,P3,So sanh xe chay track 7 voi xe do tren cam03,Xe chay track 7 cung lech ~19 px nhu xe do -> xac nhan lech calibration (SNS)
+sequence_01,10,3,cam01,P2,Kiem tra co size_drift track 3 frame 10,Cuboid track 3 bat dau noi chieu dai bat thuong (+25% so voi frame 0-2) tu frame 10
+sequence_01,15,3,cam01,P2,Xac nhan tiep dien size_drift track 3 frame 15,Kich thuoc l van vuot nguong (l_mean=4.90m size_cv=0.1111) den frame 19 -> LBL
+sequence_03,2,1,cam05,P3,Kiem tra xe do track 1 tren cam05 khi co moving_only,Xe do track 1 van khop anh (trung vi cam05 xe do 2.1 px) -> khong phai calib
+sequence_03,2,10,cam05,P3,Kiem tra xe chay track 10 tren cam05 frame 2,Xe chay track 10 lech manh (median_residual_px=6.6 px moving-static=9.7 px) -> lech dong bo (SNS/PRC)
+sequence_03,6,2,cam01,P1,Kiem tra co yaw_flip track 2 frame 6,Cuboid track 2 quay nguoc 180 deg tu frame 6 den frame 9 -> LBL
+sequence_03,11,4,cam01,P2,Kiem tra co implied_speed 84 m/s track 4 frame 11,Track 4 nhay vi tri sang lan khac o frame 11-12 do doi nhan voi track 6 (ID swap) -> LBL
+sequence_03,11,6,cam01,P2,Kiem tra co implied_speed 84 m/s track 6 frame 11,Track 6 nhay nguoc vi tri voi track 4 o frame 11-12 (84 m/s) -> xac nhan ID swap -> LBL
+sequence_04,10,5,cam01,P1,Kiem tra co size_plausible track 5 l=9.50m,Cuboid track 5 dai gap doi xe con binh thuong (l=9.50m w=1.77m h=1.50m lech 8.5 px) -> LBL
+sequence_04,6,90,cam01,P3,Kiem tra co no_support track 90 frame 6,Vung cuboid track 90 khong co cum diem LiDAR (<10 pts) tu frame 4-11 -> box ma (LBL/MDL)
+sequence_04,8,90,cam03,P3,Kiem tra cheo track 90 tren cam03 frame 8,Khong thay xe tuong ung tren anh va khong co residual -> xac nhan box ma (LBL/MDL)
